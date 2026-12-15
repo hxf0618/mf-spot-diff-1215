@@ -1,5 +1,3 @@
-// Revision: first screen stays straight in level 1 play; a menu would
-// hide the two pictures the screenshots need to show.
 // Almost the Same — game logic. The two postcards are painted every frame by
 // scenes.js into off-screen canvases, then blitted to the visible pair with
 // found-markers, hint rings, wrong-click crosses and the optional loupe on
