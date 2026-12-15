@@ -1,3 +1,9 @@
+// Almost the Same — a spot-the-difference game built from six hand-drawn postcard scenes.
+// Each postcard hides its share of 45 differences in total; the player compares the two
+// panels side by side, taps a spot that changed, and works through the set one card at a
+// time. This file is only the hand-in step for that game: it copies the finished static
+// game and its screenshots to the output directory and writes the dossier summary.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -20,7 +26,9 @@ import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// Where Almost the Same is handed in when MAKEFUN_OUTPUT_DIR does not override it.
+const DEFAULT_OUTPUT_DIR = '/output';
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? DEFAULT_OUTPUT_DIR;
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
